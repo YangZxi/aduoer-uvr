@@ -73,7 +73,7 @@ python3.9 -m venv .native-venv
 
 ### 下载已转换的模型
 
-[下载模型](https://github.com/Aduoer-Music/aduoer-uvr/releases/latest) · [文件清单与 SHA-256](models/releases/0.1.0.json) · [权重许可](models/MODEL_NOTICES.md)
+[下载模型](https://github.com/YangZxi/aduoer-uvr/releases/latest) · [文件清单与 SHA-256](models/releases/0.1.0.json) · [权重许可](models/MODEL_NOTICES.md)
 
 | 模型 | 下载大小 |
 | --- | --- |

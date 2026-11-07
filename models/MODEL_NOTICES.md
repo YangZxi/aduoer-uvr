@@ -9,7 +9,7 @@ These are FP16 Core ML conversions of third-party UVR MDX weights:
 
 Original downloads: [sherpa-onnx source-separation models](https://github.com/k2-fsa/sherpa-onnx/releases/tag/source-separation-models).
 Model upstream: [TRvlvr/model_repo](https://github.com/TRvlvr/model_repo).
-Conversion source: [tools/convert_coreml.py](https://github.com/Aduoer-Music/aduoer-uvr/blob/main/tools/convert_coreml.py).
+Conversion source: [tools/convert_coreml.py](https://github.com/YangZxi/aduoer-uvr/blob/main/tools/convert_coreml.py).
 
 The project's Apache-2.0 license applies to its original code, not these weights.
 The original models retain their original ownership and terms. An independent

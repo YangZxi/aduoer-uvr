@@ -9,7 +9,7 @@ import shutil
 import markdown
 
 ROOT = Path(__file__).resolve().parents[1]
-REPOSITORY = "https://github.com/Aduoer-Music/aduoer-uvr"
+REPOSITORY = "https://github.com/YangZxi/aduoer-uvr"
 SITE = "https://aduoer-music.github.io/aduoer-uvr/"
 
 

@@ -15,7 +15,7 @@ def main():
     parser.add_argument("--tag", default="0.1.0")
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=False)
-    base = f"https://github.com/Aduoer-Music/aduoer-uvr/releases/download/{args.tag}"
+    base = f"https://github.com/YangZxi/aduoer-uvr/releases/download/{args.tag}"
     catalog = {"schemaVersion": 1, "release": args.tag, "baseURL": base, "models": []}
     for identifier, name in [("mdx9482", "UVR9482FP16"), ("instHQ3", "UVRInstHQ3FP16")]:
         package = args.model_dir / f"{name}.mlpackage"
