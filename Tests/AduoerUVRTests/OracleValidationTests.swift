@@ -8,6 +8,7 @@ final class OracleValidationTests: XCTestCase {
     /// Compare the actual Swift FFT/ISTFT and full native waveform with independent Torch/ONNX oracles.
     func testInstHQ3AgainstONNXOracle() async throws { try await validate(.instHQ3, package: "UVRInstHQ3FP16") }
     func testMDX9482AgainstONNXOracle() async throws { try await validate(.mdx9482, package: "UVR9482FP16") }
+    func testKimVocal2AgainstONNXOracle() async throws { try await validate(.kimVocal2, package: "UVRKimVocal2FP16") }
 
     private func validate(_ configuration: ModelConfiguration, package: String) async throws {
         let environment = ProcessInfo.processInfo.environment

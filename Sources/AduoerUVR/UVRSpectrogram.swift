@@ -3,8 +3,8 @@ import Accelerate
 import CoreML
 import Foundation
 
-/// 与 sherpa UVR 对齐：FFT6144、periodic Hann、hop1024、center reflect、前后额外 trim3072。
-/// 固定 batch=1 的 256 帧频谱最多容纳 254975 个输入样本，覆盖当前最长 5s 的块。
+/// Periodic Hann, center reflect and an outer trim of half the model's FFT length on each end.
+/// The fixed-size spectrogram must have room for the separator's longest five-second chunk.
 final class UVRSpectrogram {
     private let fft: Int
     private let hop: Int

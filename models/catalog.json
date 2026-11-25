@@ -24,5 +24,18 @@
     "output_name": "primary",
     "compensation_applied": false,
     "weight_license": "unverified; not covered by this repository's Apache-2.0 license"
+  },
+  "kimVocal2": {
+    "name": "Kim_Vocal_2",
+    "source": "Kim_Vocal_2.onnx",
+    "package": "UVRKimVocal2FP16.mlpackage",
+    "fft": 7680,
+    "hop": 1024,
+    "bins": 3072,
+    "time_frames": 256,
+    "primary_stem": "vocals",
+    "output_name": "vocals",
+    "compensation_applied": false,
+    "weight_license": "MIT (Kimberley Jensen)"
   }
 }

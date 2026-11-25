@@ -44,10 +44,11 @@ def waveform(spectrum, config, frames):
 
 
 def main():
+    catalog = json.loads((ROOT / 'models/catalog.json').read_text())
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--model', choices=['mdx9482', 'instHQ3'], required=True)
+    parser.add_argument('--model', choices=catalog, required=True)
     args = parser.parse_args()
-    config = json.loads((ROOT / 'models/catalog.json').read_text())[args.model]
+    config = catalog[args.model]
     source = ROOT / 'models/onnx' / config['source']
     target = ROOT / 'models/coreml' / config['package']
     target.parent.mkdir(parents=True, exist_ok=True)

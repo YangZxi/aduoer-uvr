@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "release": "0.2.0",
+  "baseURL": "https://github.com/YangZxi/aduoer-uvr/releases/download/0.2.0",
+  "models": [
+    {
+      "id": "kimVocal2",
+      "version": "0.2.0",
+      "packageName": "UVRKimVocal2FP16.mlpackage",
+      "files": [
+        {
+          "path": "Manifest.json",
+          "asset": "UVRKimVocal2FP16-manifest.json",
+          "bytes": 617,
+          "sha256": "2b73137b20700f3dac60a17c65175816715def348ed011fb48af00cf138eb337"
+        },
+        {
+          "path": "Data/com.apple.CoreML/model.mlmodel",
+          "asset": "UVRKimVocal2FP16-model.mlmodel",
+          "bytes": 116441,
+          "sha256": "f6f19c5292014683761af52546e7bcb715658c3275d8d30ad0cb379250c31589"
+        },
+        {
+          "path": "Data/com.apple.CoreML/weights/weight.bin",
+          "asset": "UVRKimVocal2FP16-weights.bin",
+          "bytes": 33377792,
+          "sha256": "362de1712f2375cc814cb89e275b40762d2f3fa029bc66449af2ddbdcca4aa6b"
+        }
+      ]
+    }
+  ]
+}

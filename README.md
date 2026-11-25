@@ -2,7 +2,7 @@
 
 [Apache-2.0](LICENSE) · iOS 17+ · macOS 14+
 
-在 Apple 设备上本地分离人声和伴奏的 Swift 包，支持 `UVR_MDXNET_9482` 和 `UVR-MDX-NET-Inst_HQ_3`，无需服务器。
+在 Apple 设备上本地分离人声和伴奏的 Swift 包，支持 `UVR_MDXNET_9482`、`UVR-MDX-NET-Inst_HQ_3` 和 `Kim Vocal 2`，无需服务器。
 
 ## 真机对比
 
@@ -52,7 +52,7 @@ let result = try await SourceSeparator().separate(
 // result.vocals / result.instrumental：44.1kHz 双声道 WAV
 ```
 
-使用 9482 时，将模型名换为 `UVR9482FP16`，配置换为 `.mdx9482`。每次任务使用独立工作目录，失败或取消后由调用方清理该目录。
+使用 9482 时，将模型名换为 `UVR9482FP16`，配置换为 `.mdx9482`。使用 Kim Vocal 2 时，模型名为 `UVRKimVocal2FP16`，配置为 `.kimVocal2`。每次任务使用独立工作目录，失败或取消后由调用方清理该目录。
 
 压缩音频先使用固定小缓冲顺序解码为临时 PCM CAF，再按实际帧数分块推理，避免文件头长度估算偏差导致尾块失败。临时文件占用磁盘空间随歌曲时长增长，解码和推理缓冲区的大小固定。
 
@@ -67,18 +67,18 @@ python3.9 -m venv .native-venv
 .native-venv/bin/python tools/prepare_models.py
 .native-venv/bin/python tools/convert_coreml.py --model mdx9482
 .native-venv/bin/python tools/convert_coreml.py --model instHQ3
+.native-venv/bin/python tools/convert_coreml.py --model kimVocal2
 ```
 
 模型生成在 `models/coreml/`。下载来源和校验和见 `dependencies.lock.json`；权重许可见 [模型说明](models/README.md)。
 
 ### 下载已转换的模型
 
-[下载模型](https://github.com/YangZxi/aduoer-uvr/releases/latest) · [文件清单与 SHA-256](models/releases/0.1.0.json) · [权重许可](models/MODEL_NOTICES.md)
-
-| 模型 | 下载大小 |
-| --- | --- |
-| UVR_MDXNET_9482 | 约 15 MB |
-| UVR-MDX-NET-Inst_HQ_3 | 约 33.5 MB |
+| 模型 | 下载大小 | 发布版本与校验清单 |
+| --- | --- | --- |
+| UVR_MDXNET_9482 | 约 15 MB | [0.1.0](https://github.com/YangZxi/aduoer-uvr/releases/tag/0.1.0) · [文件清单](models/releases/0.1.0.json) |
+| UVR-MDX-NET-Inst_HQ_3 | 约 33.5 MB | [0.1.0](https://github.com/YangZxi/aduoer-uvr/releases/tag/0.1.0) · [文件清单](models/releases/0.1.0.json) |
+| Kim Vocal 2 | 约 33.5 MB | [0.2.0](https://github.com/YangZxi/aduoer-uvr/releases/tag/0.2.0) · [文件清单](models/releases/0.2.0.json) |
 
 将指定版本的模型文件清单随 App 一起打包。`RemoteModelStore` 按清单中的固定地址下载并检查文件，在设备上编译模型后即可离线使用。
 

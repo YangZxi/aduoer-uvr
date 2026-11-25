@@ -11,10 +11,10 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--model', choices=['all', 'mdx9482', 'instHQ3'], default='all')
-    args = parser.parse_args()
     catalog = json.loads((ROOT / 'models/catalog.json').read_text())
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--model', choices=['all', *catalog], default='all')
+    args = parser.parse_args()
     selected = {v['name']+'.onnx' for k, v in catalog.items() if args.model in ('all', k)}
     for item in json.loads((ROOT / 'dependencies.lock.json').read_text()):
         if item['name'] not in selected:

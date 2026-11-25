@@ -24,4 +24,6 @@ public struct ModelConfiguration: Codable, Equatable, Sendable {
                                                   timeFrames: 256, primaryStem: .vocals, outputName: "vocals")
     public static let instHQ3 = ModelConfiguration(id: "instHQ3", fft: 6144, hop: 1024, bins: 3072,
                                                   timeFrames: 256, primaryStem: .instrumental, outputName: "primary")
+    public static let kimVocal2 = ModelConfiguration(id: "kimVocal2", fft: 7680, hop: 1024, bins: 3072,
+                                                    timeFrames: 256, primaryStem: .vocals, outputName: "vocals")
 }

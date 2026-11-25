@@ -78,6 +78,7 @@ final class SeparationTests: XCTestCase {
 
     func testMDX9482StreamingRealModel() async throws { try await streaming(configuration: .mdx9482, name: "UVR9482FP16") }
     func testInstHQ3StreamingRealModel() async throws { try await streaming(configuration: .instHQ3, name: "UVRInstHQ3FP16") }
+    func testKimVocal2StreamingRealModel() async throws { try await streaming(configuration: .kimVocal2, name: "UVRKimVocal2FP16") }
 
     func testCompressedTailStreamingRealModel() async throws {
         guard let location = ProcessInfo.processInfo.environment["UVR_TEST_MODEL_DIR"] else {
