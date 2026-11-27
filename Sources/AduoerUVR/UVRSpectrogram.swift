@@ -4,13 +4,14 @@ import CoreML
 import Foundation
 
 /// Periodic Hann, center reflect and an outer trim of half the model's FFT length on each end.
-/// The fixed-size spectrogram must have room for the separator's longest five-second chunk.
+/// The fixed-size spectrogram must have room for the separator's input window.
 final class UVRSpectrogram {
     private let fft: Int
     private let hop: Int
     private let bins: Int
     private let times: Int
     private let segment: Int
+    private let maximumInputFrames: Int
     private let forward: vDSP_DFT_Setup
     private let inverse: vDSP_DFT_Setup
     private let window: [Float]
@@ -22,9 +23,10 @@ final class UVRSpectrogram {
         let bins = configuration.bins
         let times = configuration.timeFrames
         guard fft > 0, hop > 0, bins > 0, bins <= fft / 2, times > 1,
-              hop * (times - 1) - fft > 220_500 else { throw SeparationError.invalidConfiguration }
+              configuration.maximumInputFrames >= 220_500 else { throw SeparationError.invalidConfiguration }
         self.fft = fft; self.hop = hop; self.bins = bins; self.times = times
         segment = hop * (times - 1)
+        maximumInputFrames = configuration.maximumInputFrames
         guard let forward = vDSP_DFT_zop_CreateSetup(nil, vDSP_Length(fft), .FORWARD) else {
             throw SeparationError.conversion
         }
@@ -54,7 +56,7 @@ final class UVRSpectrogram {
 
     /// 输入始终按两声道处理；保持与既有实现相同的补零及频率裁剪，不修改输入幅度。
     func encode(_ channels: UnsafePointer<UnsafeMutablePointer<Float>>, frames: Int) throws -> MLMultiArray {
-        guard frames > 0 && frames < segment - fft else { throw SeparationError.invalidAudio }
+        guard frames > 0 && frames <= maximumInputFrames else { throw SeparationError.invalidAudio }
         let tensor = try MLMultiArray(shape: [1, 4, NSNumber(value: bins), NSNumber(value: times)], dataType: .float32)
         let destination = tensor.dataPointer.assumingMemoryBound(to: Float.self)
         var real = [Float](repeating: 0, count: fft)

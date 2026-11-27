@@ -13,13 +13,9 @@ public struct SeparatedAudioFiles: Sendable {
 
 /// Serial, bounded-memory inference. Supply a compiled .mlmodelc and matching descriptor.
 public actor SourceSeparator {
-    private let core = 176_400
-    private let overlap = 22_050
-    private let context = 22_050
-
     public init() {}
 
-    /// Reads at most 5s at once; writes two aligned Float32 WAV files incrementally.
+    /// Reads at most 5.75 seconds at once; writes two aligned Float32 WAV files incrementally.
     /// The caller owns the output directory and removes it after failure or cancellation.
     public func separate(input: URL, directory: URL, modelURL: URL,
                          configuration: ModelConfiguration, computeUnits: MLComputeUnits = .all,
@@ -47,6 +43,12 @@ public actor SourceSeparator {
         configuration: ModelConfiguration, progress: @Sendable (Double) -> Void,
         predict: (AVAudioPCMBuffer) throws -> [[Float]]
     ) throws {
+        let overlap = 22_050
+        // Kim Vocal 2 benefits from using the full model input window. Keep half
+        // an FFT window of context on each side and retain the existing crossfade.
+        let isKimVocal2 = configuration == .kimVocal2
+        let context = isKimVocal2 ? configuration.fft / 2 : overlap
+        let core = isKimVocal2 ? configuration.maximumInputFrames - 2 * context : 176_400
         let format = AudioNormalization.format
         let vocalWriter = try AVAudioFile(forWriting: vocals, settings: format.settings)
         let instrumentalWriter = try AVAudioFile(forWriting: instrumental, settings: format.settings)

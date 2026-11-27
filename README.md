@@ -56,6 +56,8 @@ let result = try await SourceSeparator().separate(
 
 压缩音频先使用固定小缓冲顺序解码为临时 PCM CAF，再按实际帧数分块推理，避免文件头长度估算偏差导致尾块失败。临时文件占用磁盘空间随歌曲时长增长，解码和推理缓冲区的大小固定。
 
+自 Swift 包 0.2.1 起，Kim Vocal 2 每次最多使用约 5.75 秒输入，保留 0.5 秒分块重叠。模型文件仍取自 0.2.0 发布版本。
+
 ## 准备模型
 
 在安装 Xcode 的 Apple Silicon Mac 上，使用 Python 3.9：

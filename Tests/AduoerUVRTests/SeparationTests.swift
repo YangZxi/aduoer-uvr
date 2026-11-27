@@ -113,7 +113,7 @@ final class SeparationTests: XCTestCase {
         let model = try await MLModel.compileModel(at: package)
         let directory = try temporaryDirectory()
         defer { try? FileManager.default.removeItem(at: directory) }
-        let frames = 358533
+        let frames = configuration == .kimVocal2 ? 560_533 : 358_533
         let input = directory.appendingPathComponent("input.wav")
         try writeFixture(input, rate: 44100, channels: 2, frames: frames)
         let result = try await SourceSeparator().separate(input: input, directory: directory, modelURL: model, configuration: configuration)
@@ -128,12 +128,16 @@ final class SeparationTests: XCTestCase {
                 }
             }
         }
-        let first = fixture(rate: 44100, channels: 2, frames: 198450)
+        let firstWindowFrames = configuration == .kimVocal2 ? 249_599 : 198_450
+        let firstCommittedFrames = configuration == .kimVocal2 ? 223_709 : 154_350
+        let first = fixture(rate: 44100, channels: 2, frames: firstWindowFrames)
         let direct = try NativeCoreMLSourceModel(url: model, configuration: configuration, computeUnits: .all).predict(first)
         let primary = configuration.primaryStem == .vocals ? vocals : instrumental
         var maxError: Float = 0
         for channel in 0..<2 {
-            for index in 0..<154350 { maxError = max(maxError, abs(direct[channel][index]-primary.floatChannelData![channel][index])) }
+            for index in 0..<firstCommittedFrames {
+                maxError = max(maxError, abs(direct[channel][index] - primary.floatChannelData![channel][index]))
+            }
         }
         XCTAssertLessThan(maxError, 1e-5, "Primary target must route to the correct stem")
     }

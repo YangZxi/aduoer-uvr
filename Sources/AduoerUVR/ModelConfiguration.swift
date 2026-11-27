@@ -13,6 +13,8 @@ public struct ModelConfiguration: Codable, Equatable, Sendable {
     public let inputName: String
     public let outputName: String
 
+    var maximumInputFrames: Int { hop * (timeFrames - 1) - fft - 1 }
+
     public init(id: String, fft: Int, hop: Int, bins: Int, timeFrames: Int,
                 primaryStem: Stem, inputName: String = "spectrogram", outputName: String) {
         self.id = id; self.fft = fft; self.hop = hop; self.bins = bins
